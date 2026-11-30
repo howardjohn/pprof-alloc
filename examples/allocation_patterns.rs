@@ -361,10 +361,8 @@ fn varied_size_allocations() {
 	}
 
 	// Random sizes
-	use rand::Rng;
-	let mut rng = rand::thread_rng();
 	for _ in 0..20 {
-		let size = rng.gen_range(1..=1000);
+		let size = rand::random_range(1..=1000);
 		let _vec = vec![0u8; size];
 	}
 
